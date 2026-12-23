@@ -1,5 +1,5 @@
 pipeline {
-  agent { label 'slave' }
+  agent any
 
   parameters {
     choice(name: 'ACTION', choices: ['apply', 'destroy'], description: 'Create or delete')
