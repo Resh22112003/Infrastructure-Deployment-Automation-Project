@@ -68,7 +68,7 @@ cidr_blocks = ["0.0.0.0/0"]
 resource "aws_instance" "web" {
 ami = "ami-0edd0480cb423ddb7"
 instance_type = "t3.micro"
-key_name = "web-key"
+key_name = "linux-key"
 subnet_id = aws_subnet.public.id
 vpc_security_group_ids = [aws_security_group.web.id]
 depends_on = [aws_route_table_association.public]
