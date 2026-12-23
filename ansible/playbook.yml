@@ -1,0 +1,21 @@
+---
+- name: Set up web server
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Apache
+      dnf:
+        name: httpd
+        state: present
+
+    - name: Start Apache
+      service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Add home page
+      copy:
+        content: "<h1>Deployed by Jenkins, Terraform and Ansible</h1>\n"
+        dest: /var/www/html/index.html
